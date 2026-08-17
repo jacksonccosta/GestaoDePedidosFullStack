@@ -1,0 +1,116 @@
+<div class="container">
+  <header class="cabecalho-pagina">
+    <div>
+      <h1>Pedidos</h1>
+      <p class="text-muted">Gerencie os pedidos, acompanhe pagamentos e valores totais.</p>
+    </div>
+    <button matButton="filled" color="primary" (click)="novo()">
+      <mat-icon>add</mat-icon>
+      Novo pedido
+    </button>
+  </header>
+
+  <mat-card class="cartao-filtros" appearance="outlined">
+    <form [formGroup]="filtros" class="filtros">
+      <mat-form-field appearance="outline" class="campo-busca">
+        <mat-label>Buscar por cliente</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput formControlName="nomeCliente" placeholder="Nome do cliente" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Situação</mat-label>
+        <mat-select formControlName="pago">
+          <mat-option [value]="null">Todos</mat-option>
+          <mat-option [value]="true">Pagos</mat-option>
+          <mat-option [value]="false">Pendentes</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button matButton (click)="limparFiltros()" type="button">
+        <mat-icon>filter_alt_off</mat-icon>
+        Limpar
+      </button>
+    </form>
+  </mat-card>
+
+  <mat-card class="cartao-tabela" appearance="outlined">
+    @if (carregando()) {
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    }
+
+    <table mat-table [dataSource]="pedidos()" class="tabela-pedidos">
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>#</th>
+        <td mat-cell *matCellDef="let pedido">{{ pedido.id }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="cliente">
+        <th mat-header-cell *matHeaderCellDef>Cliente</th>
+        <td mat-cell *matCellDef="let pedido">
+          <div class="celula-cliente">
+            <strong>{{ pedido.nomeCliente }}</strong>
+            <span class="text-muted">{{ pedido.emailCliente }}</span>
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="situacao">
+        <th mat-header-cell *matHeaderCellDef>Situação</th>
+        <td mat-cell *matCellDef="let pedido">
+          @if (pedido.pago) {
+            <mat-chip highlighted color="primary">
+              <mat-icon matChipAvatar>check_circle</mat-icon> Pago
+            </mat-chip>
+          } @else {
+            <mat-chip>
+              <mat-icon matChipAvatar>schedule</mat-icon> Pendente
+            </mat-chip>
+          }
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="valorTotal">
+        <th mat-header-cell *matHeaderCellDef class="col-direita">Valor total</th>
+        <td mat-cell *matCellDef="let pedido" class="col-direita valor">
+          {{ pedido.valorTotal | currency: 'BRL' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="acoes">
+        <th mat-header-cell *matHeaderCellDef class="col-direita">Ações</th>
+        <td mat-cell *matCellDef="let pedido" class="col-direita">
+          <button matIconButton (click)="verDetalhes(pedido)" matTooltip="Ver detalhes">
+            <mat-icon>visibility</mat-icon>
+          </button>
+          <button matIconButton (click)="editar(pedido)" matTooltip="Editar">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button matIconButton color="warn" (click)="excluir(pedido)" matTooltip="Remover">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+      <tr mat-row *matRowDef="let linha; columns: colunas"></tr>
+    </table>
+
+    @if (!carregando() && pedidos().length === 0) {
+      <div class="vazio">
+        <mat-icon>inbox</mat-icon>
+        <p>Nenhum pedido encontrado.</p>
+        <button matButton="filled" color="primary" (click)="novo()">Criar o primeiro pedido</button>
+      </div>
+    }
+
+    <mat-paginator
+      [length]="total()"
+      [pageIndex]="pagina"
+      [pageSize]="tamanhoPagina"
+      [pageSizeOptions]="tamanhosPagina"
+      (page)="aoMudarPagina($event)"
+      showFirstLastButtons
+    ></mat-paginator>
+  </mat-card>
+</div>

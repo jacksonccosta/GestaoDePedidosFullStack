@@ -1,0 +1,122 @@
+<div class="container">
+  <nav class="trilha">
+    <a routerLink="/pedidos">Pedidos</a>
+    <mat-icon>chevron_right</mat-icon>
+    <span>{{ editando() ? 'Editar pedido #' + pedidoId() : 'Novo pedido' }}</span>
+  </nav>
+
+  <h1>{{ editando() ? 'Editar pedido' : 'Novo pedido' }}</h1>
+
+  @if (carregando()) {
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="formulario">
+    <mat-card appearance="outlined" class="cartao">
+      <h2>Dados do cliente</h2>
+      <div class="linha">
+        <mat-form-field appearance="outline" class="campo-grande">
+          <mat-label>Nome do cliente</mat-label>
+          <input matInput formControlName="nomeCliente" maxlength="60" />
+          @if (form.get('nomeCliente')?.hasError('required')) {
+            <mat-error>Informe o nome do cliente.</mat-error>
+          }
+          @if (form.get('nomeCliente')?.hasError('maxlength')) {
+            <mat-error>O nome deve ter no máximo 60 caracteres.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="campo-grande">
+          <mat-label>E-mail do cliente</mat-label>
+          <input matInput type="email" formControlName="emailCliente" maxlength="60" />
+          @if (form.get('emailCliente')?.hasError('required')) {
+            <mat-error>Informe o e-mail do cliente.</mat-error>
+          }
+          @if (form.get('emailCliente')?.hasError('email')) {
+            <mat-error>Informe um e-mail válido.</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <mat-checkbox formControlName="pago">Pedido já está pago</mat-checkbox>
+    </mat-card>
+
+    <mat-card appearance="outlined" class="cartao">
+      <div class="cabecalho-itens">
+        <h2>Itens do pedido</h2>
+        <button matButton type="button" (click)="adicionarItem()">
+          <mat-icon>add</mat-icon>
+          Adicionar item
+        </button>
+      </div>
+
+      @if (itens.length === 0) {
+        <p class="text-muted">Adicione ao menos um produto ao pedido.</p>
+      }
+
+      <div formArrayName="itens" class="lista-itens">
+        @for (item of itens.controls; track item; let i = $index) {
+          <div [formGroupName]="i" class="linha-item">
+            <mat-form-field appearance="outline" class="campo-produto">
+              <mat-label>Produto</mat-label>
+              <mat-select formControlName="idProduto">
+                @for (produto of produtos(); track produto.id) {
+                  <mat-option [value]="produto.id">
+                    {{ produto.nomeProduto }} — {{ produto.valor | currency: 'BRL' }}
+                  </mat-option>
+                }
+              </mat-select>
+              @if (item.get('idProduto')?.touched && item.get('idProduto')?.invalid) {
+                <mat-error>Selecione um produto.</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="campo-quantidade">
+              <mat-label>Qtd.</mat-label>
+              <input matInput type="number" min="1" formControlName="quantidade" />
+              @if (item.get('quantidade')?.invalid) {
+                <mat-error>Mínimo 1.</mat-error>
+              }
+            </mat-form-field>
+
+            <div class="subtotal">
+              <span class="text-muted">Subtotal</span>
+              <strong>{{ subtotal(i) | currency: 'BRL' }}</strong>
+            </div>
+
+            <button
+              matIconButton
+              color="warn"
+              type="button"
+              (click)="removerItem(i)"
+              [disabled]="itens.length === 1"
+              aria-label="Remover item"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        }
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <div class="total">
+        <span>Valor total estimado</span>
+        <strong>{{ totalEstimado() | currency: 'BRL' }}</strong>
+      </div>
+    </mat-card>
+
+    <div class="acoes">
+      <button matButton type="button" routerLink="/pedidos">Cancelar</button>
+      <button
+        matButton="filled"
+        color="primary"
+        type="submit"
+        [disabled]="salvando()"
+      >
+        <mat-icon>save</mat-icon>
+        {{ editando() ? 'Salvar alterações' : 'Criar pedido' }}
+      </button>
+    </div>
+  </form>
+</div>

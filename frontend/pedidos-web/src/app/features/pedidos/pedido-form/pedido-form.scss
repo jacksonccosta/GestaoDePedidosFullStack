@@ -1,0 +1,132 @@
+.trilha {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 1.7rem;
+  font-weight: 500;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cartao {
+  padding: 24px;
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+}
+
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  .campo-grande {
+    flex: 1 1 280px;
+  }
+}
+
+.cabecalho-itens {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.lista-itens {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.linha-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .campo-produto {
+    flex: 1 1 320px;
+  }
+
+  .campo-quantidade {
+    width: 110px;
+  }
+}
+
+.subtotal {
+  display: flex;
+  flex-direction: column;
+  min-width: 120px;
+  text-align: right;
+
+  span {
+    font-size: 0.75rem;
+  }
+
+  strong {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  font-size: 1.1rem;
+
+  strong {
+    font-size: 1.45rem;
+    color: var(--mat-sys-primary, #1565c0);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .linha-item {
+    flex-wrap: wrap;
+
+    .subtotal {
+      text-align: left;
+    }
+  }
+}

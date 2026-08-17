@@ -1,0 +1,91 @@
+.cabecalho-pagina {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  h1 {
+    margin: 0 0 4px;
+    font-size: 1.9rem;
+    font-weight: 500;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.cartao-filtros {
+  margin-bottom: 20px;
+  padding: 8px 16px;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+
+  .campo-busca {
+    flex: 1 1 320px;
+  }
+
+  mat-form-field {
+    margin-bottom: -1.25em;
+  }
+}
+
+.cartao-tabela {
+  padding: 0;
+  overflow: hidden;
+}
+
+.tabela-pedidos {
+  width: 100%;
+}
+
+.celula-cliente {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+
+  span {
+    font-size: 0.82rem;
+  }
+}
+
+.col-direita {
+  text-align: right;
+}
+
+.valor {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 16px;
+  color: var(--cor-texto-suave);
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .cabecalho-pagina {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

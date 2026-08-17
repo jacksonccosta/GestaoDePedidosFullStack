@@ -1,0 +1,55 @@
+@host = http://localhost:5080
+
+### Listar produtos disponíveis
+GET {{host}}/api/produtos
+
+### Criar um pedido
+# @name criarPedido
+POST {{host}}/api/pedidos
+Content-Type: application/json
+
+{
+  "nomeCliente": "Ana Souza",
+  "emailCliente": "ana@teste.com",
+  "pago": false,
+  "itens": [
+    { "idProduto": 1, "quantidade": 2 },
+    { "idProduto": 2, "quantidade": 1 }
+  ]
+}
+
+### Listar pedidos (com paginação e filtros)
+GET {{host}}/api/pedidos?pagina=1&tamanhoPagina=10&pago=false
+
+### Obter pedido por id
+GET {{host}}/api/pedidos/1
+
+### Atualizar pedido
+PUT {{host}}/api/pedidos/1
+Content-Type: application/json
+
+{
+  "nomeCliente": "Ana Souza Lima",
+  "emailCliente": "ana@teste.com",
+  "pago": true,
+  "itens": [
+    { "idProduto": 3, "quantidade": 4 }
+  ]
+}
+
+### Remover pedido
+DELETE {{host}}/api/pedidos/1
+
+### Exemplo de payload inválido (retorna 400)
+POST {{host}}/api/pedidos
+Content-Type: application/json
+
+{
+  "nomeCliente": "",
+  "emailCliente": "email-invalido",
+  "pago": false,
+  "itens": []
+}
+
+### Pedido inexistente (retorna 404)
+GET {{host}}/api/pedidos/9999

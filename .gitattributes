@@ -1,0 +1,14 @@
+# Normaliza os finais de linha no repositório
+* text=auto eol=lf
+
+# Arquivos especificamente binários
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+
+# Scripts que exigem finais de linha específicos
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf

@@ -1,0 +1,29 @@
+# ---------- .NET ----------
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+TestResults/
+[Ll]ogs/
+*.log
+
+# ---------- Node / Angular ----------
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+yarn-error.log*
+
+# ---------- Editors ----------
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ---------- Environment ----------
+*.local
