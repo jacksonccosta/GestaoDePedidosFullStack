@@ -188,7 +188,6 @@ Destaques:
 ## Estrutura de pastas
 
 ```
-desafio/
 ├── backend/
 │   ├── src/
 │   │   ├── Pedidos.Domain/          # Entidades, VOs, exceções e contratos
